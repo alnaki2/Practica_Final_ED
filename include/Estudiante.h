@@ -1,18 +1,42 @@
 #ifndef ESTUDIANTE_H
 #define ESTUDIANTE_H
 
-#include <iostream>
 #include <string>
+using namespace std;
 
-class Estudiante
-{
+class Estudiante {
 private:
     int id;
-    std::string nombre;    
+    string nombre;
+
+
 public:
-    Estudiante();
-    Estudiante(int id, std::string nombre);
-    ~Estudiante();
+
+    /**
+     * @brief Constructor de Estudiante
+     * @param _id id del estudiante
+     * @param _nombre nombre del estudiante
+     * @note pasamos el string por referencia para ahorrarnos el copiarlo 
+     *       ademas es const para no modificarlo por error
+     */
+    Estudiante(int _id,const string & _nombre);
+
+    /**
+     * @brief getter de Id
+     * @return Id del estudiante
+     */
+    int getId() const;
+
+    /**
+     * @brief getter de nombre
+     * @return Nombre del estudiante
+     */
+    string getNombre() const;
+
+    /**
+     * @brief muestra los datos del estudiante
+     */
+    void mostrar() const;
 
 
     /**
