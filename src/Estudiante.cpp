@@ -1,11 +1,18 @@
 #include "Estudiante.h"
+#include <iostream>
+using namespace std;
 
-Estudiante::Estudiante()
-{
+// Uso de LLM para afianzar el uso de la lista de inicializacion y que el constructor sea un poco mas eficiente
+Estudiante::Estudiante(int _id, const string & _nombre): id(_id), nombre(_nombre) {}    
 
+int Estudiante::getId() const {
+    return id;
 }
 
-Estudiante::~Estudiante()
-{
+string Estudiante::getNombre() const {
+    return nombre;
+}
 
+void Estudiante::mostrar() const {
+    cout << "[ " << id << " ]" << nombre << endl;
 }
