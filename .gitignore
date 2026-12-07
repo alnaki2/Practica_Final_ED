@@ -1,0 +1,19 @@
+# Compilación
+build/
+*.o
+*.obj
+*.exe
+*.out
+*.a
+*.so
+*.dll
+*.dylib
+
+# Carpetas de IDE
+.vscode/
+.idea/
+.vs/
+
+# Sistema
+.DS_Store
+Thumbs.db
