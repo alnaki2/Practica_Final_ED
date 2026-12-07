@@ -105,25 +105,24 @@ bool SistemaMatriculas::matricular(int id, const string& asignatura){
             return false;
         } else {
             alumnos.insert(id);
-            return true;
         }
     }
+    return true;
 }
-
 bool SistemaMatriculas::desmatricular(int id, const string& asignatura){
     if(matriculas.find(asignatura) == matriculas.end()){
         cout << "No hay existe esa asignautra"<<endl;
         return false;
     }
     set<int> & alumnos = matriculas[asignatura];
-    if(alumnos.find(id)==alumnos.end()){
+    if(!alumnos.erase(id)){
         cout << "El estudiante no estaba matriculado"<<endl;
         return false;
+    } else {
+        cout << "Estudiante eliminado";
+        return true;
     }
-    alumnos.erase(id);
-    return true;
 }
-
 void SistemaMatriculas::listarEstudiantes()const{
     cout << "Los estudiantes son: "<<endl;
     for(const auto& estudiante : estudiantes){
@@ -131,29 +130,29 @@ void SistemaMatriculas::listarEstudiantes()const{
     }
 }
 void SistemaMatriculas::listarAsignaturas()const{
-    cout << "Las matriculas que tenemos son: "<<endl;
+    cout << "Las matriculas que hay son: "<<endl;
     for (const auto& asignatura : asignaturas){
         cout << "- "<<asignatura <<endl;
     }
 }
 void SistemaMatriculas::estudiantesPorAsignatura(const string& asignatura)const{
     if(matriculas.find(asignatura)!= matriculas.end()){
-        cout << "Estudiantes de la asignatura"<<asignatura <<endl;
-        const set<int> alumnos = matriculas[asignatura];
+        cout << "Estudiantes de la asignatura "<<asignatura <<endl;
+        set<int> alumnos = matriculas[asignatura];
         for ( int id : alumnos){
             Estudiante es = estudiantes.find(id)->second;
-            cout << "- "<< es;
+            cout << "- "<< es<<endl;
         }
     }
 }
 void SistemaMatriculas::asignaturasPorEstudiante(const int id)const{
     
     if(estudiantes.find(id)!= estudiantes.end()){
-        Estudiante es = estudiantes.find(id)->second;
+        const Estudiante& es = estudiantes.find(id)->second;
         cout << "Asignaturas donde el estudiante " << es << " esta matriculado."<<endl;
         for(const auto& asignatura : matriculas){
             if(asignatura.second.find(id)!=asignatura.second.end()){
-                cout << "- "<< asignatura.first;
+                cout << "- "<< asignatura.first<<endl;
             }
         }
     }
