@@ -38,7 +38,7 @@ public:
      */
     void mostrar() const;
 
-    bool Estudiante::operator<(const Estudiante& otro) const
+    bool Estudiante::operator<(const Estudiante& otro) const;
     
     
 };
