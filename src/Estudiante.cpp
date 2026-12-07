@@ -16,3 +16,8 @@ string Estudiante::getNombre() const {
 void Estudiante::mostrar() const {
     cout << "[ " << id << " ]" << nombre << endl;
 }
+
+bool Estudiante::operator<(const Estudiante& otro) const {
+    return this->id < otro.id;
+}
+

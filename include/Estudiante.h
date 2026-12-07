@@ -1,8 +1,6 @@
 #ifndef ESTUDIANTE_H
 #define ESTUDIANTE_H
 
-#pragma once
-
 #include <string>
 using namespace std;
 
@@ -41,6 +39,13 @@ public:
     void mostrar() const;
 
 
+    /**
+     * @brief Sobrecarga del operador < para contenedores ordenados.
+     * Ordena los estudiantes de forma ascendente según su id.
+     * @param otro Objeto Estudiante con el que se compara.
+     * @return true si el id del estudiante actual es menor que el de 'otro', false en caso contrario.
+     */
+    bool operator<(const Estudiante& otro) const;
 };
 
 #endif
