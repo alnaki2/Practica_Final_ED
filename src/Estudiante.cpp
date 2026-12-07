@@ -17,6 +17,10 @@ void Estudiante::mostrar() const {
     cout << *this << endl;  //usamos *this para representar el Estudiante y hacer uso del operator<<
 }
 
+bool Estudiante::operator<(const Estudiante& otro) const {
+    return this->id < otro.id;
+}
+
 ostream & operator<<(ostream & os, const Estudiante & e) {
     os << "[" << e.getId() << "] " << e.getNombre();
 }
