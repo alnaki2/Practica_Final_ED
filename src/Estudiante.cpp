@@ -21,3 +21,6 @@ bool Estudiante::operator<(const Estudiante& otro) const {
     return this->id < otro.id;
 }
 
+ostream & operator<<(ostream & os, const Estudiante & e) {
+    os << "[" << e.getId() << "] " << e.getNombre();
+}

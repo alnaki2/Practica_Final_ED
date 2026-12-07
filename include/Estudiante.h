@@ -46,6 +46,10 @@ public:
      * @return true si el id del estudiante actual es menor que el de 'otro', false en caso contrario.
      */
     bool operator<(const Estudiante& otro) const;
+
+
+
 };
+ostream & operator<<(ostream & os , const Estudiante & e);
 
 #endif
