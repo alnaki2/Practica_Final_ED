@@ -67,14 +67,14 @@ public:
      * @param id Identificador del estudiante.
      * @param nombreAsignatura Nombre de la asignatura.
      */
-    void matricular(int id, const std::string& nombreAsignatura);
+    bool matricular(int id, const std::string& nombreAsignatura);
 
     /**
      * @brief Desmatricula a un estudiante de una asignatura concreta.
      * @param id Identificador del estudiante.
      * @param nombreAsignatura Nombre de la asignatura.
      */
-    void desmatricular(int id, const std::string& nombreAsignatura);
+    bool desmatricular(int id, const std::string& nombreAsignatura);
 
 
     /**
