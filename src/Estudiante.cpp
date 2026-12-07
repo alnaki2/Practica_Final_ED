@@ -14,5 +14,9 @@ string Estudiante::getNombre() const {
 }
 
 void Estudiante::mostrar() const {
-    cout << "[ " << id << " ]" << nombre << endl;
+    cout << *this << endl;  //usamos *this para representar el Estudiante y hacer uso del operator<<
+}
+
+ostream & operator<<(ostream & os, const Estudiante & e) {
+    os << "[" << e.getId() << "] " << e.getNombre();
 }

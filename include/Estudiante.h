@@ -40,7 +40,9 @@ public:
      */
     void mostrar() const;
 
-
+    
+    
 };
+ostream & operator<<(ostream & os , const Estudiante & e);
 
 #endif
