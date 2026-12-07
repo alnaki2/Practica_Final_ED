@@ -1,8 +1,6 @@
 #ifndef ESTUDIANTE_H
 #define ESTUDIANTE_H
 
-#pragma once
-
 #include <string>
 using namespace std;
 
