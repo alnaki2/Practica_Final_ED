@@ -8,14 +8,14 @@
 
 #include <iostream>
 #include <string>
-
+using namespace std;
 /**
  * @class Asignatura
  * @brief Representa una asignatura identificada por su nombre unico.
  */
 class Asignatura {
 private:
-    std::string nombre;  ///< Nombre unico de la asignatura
+    string nombre;  ///< Nombre unico de la asignatura
 
 public:
     /**
@@ -28,24 +28,19 @@ public:
      * @brief Constructor con parametros.
      * @param nombre Nombre unico de la asignatura.
      */
-    Asignatura(const std::string& nombre);
+    Asignatura(const string& nombre);
 
     /**
      * @brief Obtiene el nombre de la asignatura.
      * @return Cadena con el nombre de la asignatura.
      */
-    std::string getNombre() const;
+    string getNombre() const;
 
     /**
      * @brief Modifica el nombre de la asignatura.
      * @param nombre Nuevo nombre a asignar.
      */
-    void setNombre(const std::string& nombre);
-
-    /**
-     * @brief Muestra por consola la información de la asignatura.
-     */
-    void mostrar() const;
+    void setNombre(const string& nombre);
 
     /**
      * @brief Sobrecarga del operador < para contenedores ordenados (set/map).
@@ -69,7 +64,7 @@ public:
  * @param a Objeto Asignatura a imprimir.
  * @return Referencia al flujo de salida.
  */
-std::ostream& operator<<(std::ostream& os, const Asignatura& a);
+ostream& operator<<(std::ostream& os, const Asignatura& a);
 
 /**
  * @brief Sobrecarga del operador de entrada (>>) para leer una Asignatura desde fichero o consola.
@@ -77,6 +72,6 @@ std::ostream& operator<<(std::ostream& os, const Asignatura& a);
  * @param a Objeto Asignatura donde almacenar los datos leídos.
  * @return Referencia al flujo de entrada.
  */
-std::istream& operator>>(std::istream& is, Asignatura& a);
+istream& operator>>(std::istream& is, Asignatura& a);
 
 #endif

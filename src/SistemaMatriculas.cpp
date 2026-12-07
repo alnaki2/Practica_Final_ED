@@ -5,8 +5,11 @@
 
 #include "SistemaMatriculas.h"
 #include <fstream>
+#include <sstream>
 
 using namespace std;
+
+SistemaMatriculas::SistemaMatriculas(){}
 
 void SistemaMatriculas::altaEstudiante(int id, const string& nombre) {
     //revisar la validez de los datos
@@ -110,8 +113,12 @@ bool SistemaMatriculas::matricular(int id, const string& asignatura){
     return true;
 }
 bool SistemaMatriculas::desmatricular(int id, const string& asignatura){
-    if(matriculas.find(asignatura) == matriculas.end()){
-        cout << "No hay existe esa asignautra"<<endl;
+    if(asignaturas.find(asignatura) == asignaturas.end()){
+        cout << "No existe esa asignatura"<<endl;
+        return false;
+    }
+    if(matriculas.find(asignatura)== matriculas.end()){
+        cout << "No hay nadie matriculado en esa asignatura"<<endl;
         return false;
     }
     set<int> & alumnos = matriculas[asignatura];
@@ -119,7 +126,7 @@ bool SistemaMatriculas::desmatricular(int id, const string& asignatura){
         cout << "El estudiante no estaba matriculado"<<endl;
         return false;
     } else {
-        cout << "Estudiante eliminado";
+        cout << "Estudiante desmatriculado"<<endl;
         return true;
     }
 }
@@ -130,18 +137,25 @@ void SistemaMatriculas::listarEstudiantes()const{
     }
 }
 void SistemaMatriculas::listarAsignaturas()const{
-    cout << "Las matriculas que hay son: "<<endl;
+    cout << "Las asignaturas que hay son: "<<endl;
     for (const auto& asignatura : asignaturas){
         cout << "- "<<asignatura <<endl;
     }
 }
 void SistemaMatriculas::estudiantesPorAsignatura(const string& asignatura)const{
-    if(matriculas.find(asignatura)!= matriculas.end()){
-        cout << "Estudiantes de la asignatura "<<asignatura <<endl;
-        set<int> alumnos = matriculas[asignatura];
-        for ( int id : alumnos){
-            Estudiante es = estudiantes.find(id)->second;
-            cout << "- "<< es<<endl;
+    if(asignaturas.find(asignatura)==asignaturas.end()){
+        cout << "No existe la asignatura"<<endl;
+    } else {
+        auto it = matriculas.find(asignatura);
+        if(it == matriculas.end() || it->second.empty()){
+            cout << "No tiene alumnos matriculados la asignatura"<<endl;
+        }else {
+            cout << "Estudiantes de la asignatura "<<asignatura <<endl;
+            const set<int>& alumnos = it->second;
+            for ( int id : alumnos){
+                const Estudiante& es = estudiantes.find(id)->second;
+                cout << "- "<< es<<endl;
+            }
         }
     }
 }
@@ -155,5 +169,40 @@ void SistemaMatriculas::asignaturasPorEstudiante(const int id)const{
                 cout << "- "<< asignatura.first<<endl;
             }
         }
+    } else {
+        cout << "El estudiante no existe"<<endl;
     }
+}
+bool SistemaMatriculas::cargarEstudiantes(const string& rutaFichero){
+    ifstream f;
+    f.open(rutaFichero);
+    if(!f.is_open()){
+        cout << "No se pudo abrir el fichero "<<rutaFichero<<endl;
+        return false;
+    }
+    string linea;
+    while(getline(f,linea)){
+        istringstream flujo(linea);
+        int id;
+        string nombre;
+        if((flujo >> id)){
+            getline(flujo>>ws, nombre);
+            altaEstudiante(id,nombre);
+        }
+    }
+    return true;
+}
+
+bool SistemaMatriculas::cargarAsignaturas(const string& rutaFichero){
+    ifstream f;
+    f.open(rutaFichero);
+    if(!f.is_open()){
+        cout << "No se pudo abrir el fichero "<<rutaFichero<<endl;
+        return false;
+    }
+    string linea;
+    while(getline(f,linea)){
+        crearAsignatura(linea);
+    }
+    return true;
 }
