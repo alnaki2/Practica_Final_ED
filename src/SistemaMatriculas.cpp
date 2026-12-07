@@ -85,33 +85,37 @@ void SistemaMatriculas::eliminarAsignatura(const string& nombre) {
     }
 }
 
-bool SistemaMatriculas::matricular(int id, const string& asignatura){
-    if(asignaturas.find(asignatura)==asignaturas.end()){
-        cout << "Asignatura desconocida."<<endl;
+bool SistemaMatriculas::matricular(int id, const string& asignatura) {
+    Asignatura asig(asignatura);
+
+    if (asignaturas.find(asig) == asignaturas.end()) {
+        cout << "Asignatura desconocida." << endl;
         return false;
     }
-    if (estudiantes.find(id)==estudiantes.end()){
-        cout << "Estudiantes no conocido"<<endl;
+    if (estudiantes.find(id) == estudiantes.end()) {
+        cout << "Estudiante no conocido." << endl;
         return false;
     }
 
-    //Si matricula no existe
-    if(matriculas.find(asignatura) == matriculas.end()){
-        pair <string, set<int>> anadir;
-        anadir.first = asignatura;
+    // Si la asignatura no existe
+    if (matriculas.find(asig) == matriculas.end()) {
+        pair<Asignatura, set<int>> anadir;
+        anadir.first = asig;
         anadir.second.insert(id);
         matriculas.insert(anadir);
     } else {
-        set<int>& alumnos = matriculas[asignatura];
-        if(alumnos.find(id)!=alumnos.end()){
-            cout<< "El estudiante ya estaba matriculado."<<endl;
+        set<int>& alumnos = matriculas[asig];
+        if (alumnos.find(id) != alumnos.end()) {
+            cout << "El estudiante ya estaba matriculado." << endl;
             return false;
         } else {
             alumnos.insert(id);
         }
     }
+
     return true;
 }
+
 bool SistemaMatriculas::desmatricular(int id, const string& asignatura){
     if(asignaturas.find(asignatura) == asignaturas.end()){
         cout << "No existe esa asignatura"<<endl;
