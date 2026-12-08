@@ -14,9 +14,9 @@ void mostrarMenu() {
     cout << "1. Cargar estudiantes desde fichero" << endl;
     cout << "2. Cargar asignaturas desde fichero" << endl;
     cout << "3. Alta de estudiante" << endl;
-    cout << "4. Baja de estudiante (en cascada)" << endl;
+    cout << "4. Baja de estudiante" << endl;
     cout << "5. Crear asignatura" << endl;
-    cout << "6. Eliminar asignatura (en cascada)" << endl;
+    cout << "6. Eliminar asignatura" << endl;
     cout << "7. Matricular estudiante en asignatura" << endl;
     cout << "8. Desmatricular estudiante de asignatura" << endl;
     cout << "9. Listar todos los estudiantes" << endl;
