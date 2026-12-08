@@ -23,6 +23,7 @@ void mostrarMenu() {
     cout << "10. Listar todas las asignaturas" << endl;
     cout << "11. Consultar estudiantes matriculados en una asignatura" << endl;
     cout << "12. Consultar asignaturas de un estudiante" << endl;
+    cout << "13. Mostrar estadisticas generales" << endl;
     cout << "0. Salir" << endl;
     cout << "Seleccione una opcion: ";
 }
@@ -223,6 +224,10 @@ int main(int argc, char* argv[]) {
                 }
                 limpiarBuffer();
                 sistema.asignaturasPorEstudiante(id);
+                break;
+            }
+            case 13: {
+                sistema.mostrarEstadisticas();
                 break;
             }
             case 0:

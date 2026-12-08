@@ -7,6 +7,10 @@
 #define SISTEMAMATRICULAS_H
 
 #include <iostream>
+#include <iomanip>
+#include <vector>
+#include <algorithm>
+#include <utility>
 #include <string>
 #include <map>
 #include <set>
@@ -115,6 +119,11 @@ public:
      * @return true si el fichero se abrió y leyó correctamente, false en caso de error.
      */
     bool cargarAsignaturas(const std::string& rutaFichero);
+
+    /**
+     * @brief Calcula y muestra las estadisticas generales del sistema
+     */
+    void mostrarEstadisticas() const;
 };
 
 #endif

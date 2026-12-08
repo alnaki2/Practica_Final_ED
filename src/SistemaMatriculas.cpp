@@ -210,3 +210,29 @@ bool SistemaMatriculas::cargarAsignaturas(const string& rutaFichero){
     }
     return true;
 }
+
+void SistemaMatriculas::mostrarEstadisticas() const {
+    size_t totalEstudiantes = estudiantes.size();
+    size_t totalAsignaturas = asignaturas.size();
+    size_t totalMatriculas = 0;
+
+    for(const auto & entrada : matriculas) {
+        totalMatriculas += entrada.second.size();
+    }
+
+    double media = 0.0;
+    if(totalAsignaturas > 0) {
+        media = static_cast<double>(totalMatriculas) / totalAsignaturas; // Uso de LLM para consultar como pasar totalMatriculas a decimal
+    }
+
+    cout << "\n===== ESTADISTICAS GENERALES =====\n";
+
+    cout << "Total de estudiantes: " << totalEstudiantes << "\n";
+
+    cout << "Total de asignaturas: " << totalAsignaturas << "\n";
+
+    cout << "Total de matriculas: " << totalMatriculas << "\n";
+
+    cout << "Media de alumnos por asignatura: " << fixed << setprecision(2) << media << "\n";
+
+}
