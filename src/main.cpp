@@ -23,27 +23,16 @@ void mostrarMenu() {
     cout << "10. Listar todas las asignaturas" << endl;
     cout << "11. Consultar estudiantes matriculados en una asignatura" << endl;
     cout << "12. Consultar asignaturas de un estudiante" << endl;
-    cout << "13. Mostrar estadisticas generales" << endl;
+    cout << "13. Ejecutar bateria de pruebas"<<endl;
+    cout << "14. MOstrar estadisticas generales" << endl
     cout << "0. Salir" << endl;
     cout << "Seleccione una opcion: ";
 }
 
-int main(int argc, char* argv[]) {
+void ejecutarPruebas(){
     SistemaMatriculas sistema;
-
-    // 1. Carga de datos desde ficheros pasados por linea de comandos (o rutas por defecto)
     string rutaEstudiantes = "data/estudiantes.txt";
     string rutaAsignaturas = "data/asignaturas.txt";
-
-    if (argc == 3) {
-        rutaEstudiantes = argv[1];
-        rutaAsignaturas = argv[2];
-    } else if (argc != 1) {
-        cerr << "Uso: " << argv[0] << " [<fichero_estudiantes.txt> <fichero_asignaturas.txt>]" << endl;
-        return 1;
-    }
-
-    cout << "=== 1. CARGA DE DATOS DESDE FICHEROS ===" << endl;
     if (!sistema.cargarEstudiantes(rutaEstudiantes) || !sistema.cargarAsignaturas(rutaAsignaturas)) {
         cerr << "Aviso: No se pudieron cargar los ficheros iniciales. Se continuara con datos de prueba en memoria." << endl;
         sistema.altaEstudiante(101, "Carlos Perez");
@@ -53,22 +42,17 @@ int main(int argc, char* argv[]) {
         sistema.crearAsignatura("Calculo");
         sistema.crearAsignatura("Sistemas Operativos");
     }
-
-    cout << "\n--- Listado inicial ---" << endl;
-    sistema.listarEstudiantes();
-    sistema.listarAsignaturas();
-
-    // 2. Prueba de altas y control de duplicados / datos invalidos
+   // Prueba de altas y control de duplicados / datos invalidos
     cout << "\n=== 2. ALTAS Y VALIDACION DE DUPLICADOS ===" << endl;
     sistema.altaEstudiante(106, "Javier Morales");
-    sistema.altaEstudiante(101, "ID Duplicado");      // Debe mostrar error
-    sistema.altaEstudiante(-1, "ID Invalido");        // Debe mostrar error
+    sistema.altaEstudiante(101, "ID Duplicado");      
+    sistema.altaEstudiante(-1, "ID Invalido");        
 
-    sistema.crearAsignatura("Redes de Computadores");
-    sistema.crearAsignatura("Calculo");               // Debe mostrar error
-    sistema.crearAsignatura("");                      // Debe mostrar error
+    sistema.crearAsignatura("Inteligencia Artificial");
+    sistema.crearAsignatura("Calculo");               
+    sistema.crearAsignatura("");                      
 
-    // 3. Prueba de matriculaciones y casos borde
+    // Prueba de matriculaciones y casos borde
     cout << "\n=== 3. MATRICULACIONES Y CASOS BORDE ===" << endl;
     sistema.matricular(101, "Estructura de Datos");
     sistema.matricular(101, "Calculo");
@@ -80,12 +64,17 @@ int main(int argc, char* argv[]) {
     sistema.matricular(999, "Calculo");               // Alumno inexistente -> false
     sistema.matricular(101, "Asignatura Inexistente");// Asignatura inexistente -> false
 
-    // 4. Consultas
+    // Consultas
     cout << "\n=== 4. CONSULTAS DE MATRICULAS ===" << endl;
     sistema.estudiantesPorAsignatura("Calculo");
     sistema.asignaturasPorEstudiante(101);
+    
+    sistema.estudiantesPorAsignatura("Desconocida");    // No existe
+    sistema.estudiantesPorAsignatura("Bases de Datos"); //No tiene alumnos
+    sistema.asignaturasPorEstudiante(999);              //No existe...
+    sistema.desmatricular(103,"Estructura de Datos");   //No matriculado
 
-    // 5. Desmatriculacion y borrados en cascada (integridad referencial)
+    // Desmatriculacion y borrados en cascada (integridad referencial)
     cout << "\n=== 5. DESMATRICULACION Y BORRADOS EN CASCADA ===" << endl;
     sistema.desmatricular(102, "Estructura de Datos");
 
@@ -102,13 +91,49 @@ int main(int argc, char* argv[]) {
     sistema.listarEstudiantes();
     sistema.listarAsignaturas();
 
-    // 6. Menu interactivo para continuar probando manualmente
+}
+int main(int argc,char* argv[]) {
+    SistemaMatriculas sistema;
+    
+    // Carga de datos desde ficheros pasados por linea de comandos (o rutas por defecto)
+    string rutaEstudiantes = "data/estudiantes.txt";
+    string rutaAsignaturas = "data/asignaturas.txt";
+    
+    if (argc == 3) {
+        rutaEstudiantes = argv[1];
+        rutaAsignaturas = argv[2];
+    } else if (argc != 1) {
+        cerr << "Uso: " << argv[0] << " [<fichero_estudiantes.txt> <fichero_asignaturas.txt>]" << endl;
+        return 1;
+    }
+    cout << "=== 1. CARGA DE DATOS DESDE FICHEROS ===" << endl;
+    if (!sistema.cargarEstudiantes(rutaEstudiantes) || !sistema.cargarAsignaturas(rutaAsignaturas)) {
+        cerr << "Aviso: No se pudieron cargar los ficheros iniciales. Se continuara con datos de prueba en memoria." << endl;
+        sistema.altaEstudiante(101, "Carlos Perez");
+        sistema.altaEstudiante(102, "Ana Lopez");
+        sistema.altaEstudiante(103, "Lucia Gomez");
+        sistema.crearAsignatura("Estructura de Datos");
+        sistema.crearAsignatura("Calculo");
+        sistema.crearAsignatura("Sistemas Operativos");
+    }
+
+    cout << "\n--- Listado inicial ---" << endl;
+    sistema.listarEstudiantes();
+    sistema.listarAsignaturas();
+
+ 
+    // Menu interactivo para continuar probando manualmente
     int opcion = -1;
     while (opcion != 0) {
         mostrarMenu();
+        if(cin.eof()){
+            cout <<"Fin de la entrada. Saliendo..."<<endl;
+            break;
+        }
         if (!(cin >> opcion)) {
             cout << "Por favor, introduce un numero valido." << endl;
             limpiarBuffer();
+            opcion = -1;
             continue;//salta el resto de contenido del bucle para que se introduzca un numero
         }
         limpiarBuffer();
@@ -227,6 +252,11 @@ int main(int argc, char* argv[]) {
                 break;
             }
             case 13: {
+                cout << "Ejecutando bateria de pruebas"<<endl;
+                ejecutarPruebas();
+                break;
+            }
+            case 14: {
                 sistema.mostrarEstadisticas();
                 break;
             }
@@ -240,4 +270,3 @@ int main(int argc, char* argv[]) {
     }
     return 0;
 }
-//asfdasdfasdf
