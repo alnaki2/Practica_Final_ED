@@ -6,7 +6,7 @@
 #include "SistemaMatriculas.h"
 #include <fstream>
 #include <sstream>
-
+#include <algorithm>
 using namespace std;
 
 SistemaMatriculas::SistemaMatriculas(){}
@@ -27,16 +27,21 @@ void SistemaMatriculas::altaEstudiante(int id, const string& nombre) {
 
     if (res.second) {
         cout << "Estudiante con el ID " << id << " ha sido registrado de forma exitosa." << endl;
+        indexarEstudiante(id,nombre);
     } else {
         cout << "Error: El ID " << id << " ya está registrado." << endl;
     }
+    
 }
 
 
 
 void SistemaMatriculas::bajaEstudiante(int id) {
-    int borrado = estudiantes.erase(id);
-    if (borrado > 0) {
+    auto it_est = estudiantes.find(id);
+    if(it_est != estudiantes.end()){
+        auto nombre = it_est->second.getNombre();
+        desindexarEstudiante(id,nombre);
+        estudiantes.erase(id);
         cout << "Estudiante eliminado." << endl;
         //desmatricular al alumno de las asignaturas 
         //dentro del if para solo recorrer las asignaturas en el caso previamente comprobado de que exista el alumno
@@ -47,7 +52,7 @@ void SistemaMatriculas::bajaEstudiante(int id) {
             }
         }
     } else {
-        cout << "Error: No existe ningún estudiante con ese ID." << endl;
+        cout <<"Error: No existe ningún estudiante con ese ID."<<endl;   
     }
 }
 
@@ -209,4 +214,83 @@ bool SistemaMatriculas::cargarAsignaturas(const string& rutaFichero){
         crearAsignatura(linea);
     }
     return true;
+}
+
+
+
+
+
+
+// METODOS NUEVOS
+
+bool compararAsignaturas(const pair<int, string>& a, const pair<int, string>& b) {
+    if (a.first != b.first) {
+        return a.first > b.first; 
+    }
+    return a.second < b.second;   // si tienen los mismos alumnos lo pone alfabeticamente
+}
+
+void SistemaMatriculas::rankingAsignaturas() const {
+    if (asignaturas.empty()) {
+        cout << "No hay asignaturas registradas en el sistema." << endl;
+        return;
+    }
+
+    //numero de matriculados y nombre asignatura
+    vector<pair<int, string>> ranking;
+
+    for (const Asignatura& asig : asignaturas) {
+        int numAlumnos = 0;
+        auto it = matriculas.find(asig);
+        if (it != matriculas.end()) {
+            numAlumnos = it->second.size();
+        }
+        ranking.push_back(make_pair(numAlumnos, asig.getNombre()));
+    }
+
+    // Ordenamos de mayor a menor en funcion del numero de alumnos o alfabeticamente si el numero es igual
+    sort(ranking.begin(), ranking.end(), compararAsignaturas);
+
+    cout << "\n--- RANKING DE ASIGNATURAS MAS POPULARES ---" << endl;
+    int posicion = 1;
+    for (const auto& item : ranking) {
+        cout << posicion << ". " << item.second << " (" << item.first << " estudiantes)" << endl;
+        posicion++;
+    }
+}
+
+
+
+void SistemaMatriculas::indexarEstudiante(int id, const std::string& nombre){
+    vector<int>& alumnos = indiceNombres[nombre];
+    alumnos.push_back(id);
+}
+void SistemaMatriculas::desindexarEstudiante(int id, const std::string& nombre){
+    auto pos = indiceNombres.find(nombre);
+    if(pos==indiceNombres.end()){
+        cout << "No existe ese estudiante a desmatricular."<<endl;
+    } else {
+        vector<int>& alumnos = pos->second;
+        auto it = find(alumnos.begin(),alumnos.end(),id);
+        if (it != alumnos.end()){
+            alumnos.erase(it);
+        }
+        if(alumnos.empty()){
+            indiceNombres.erase(nombre);
+        }
+    }
+}
+
+void SistemaMatriculas::buscarPorNombre(const std::string& nombre) const{
+    auto pos = indiceNombres.find(nombre);
+    if(pos==indiceNombres.end()){
+        cout << "No hay ningún estudiante con ese nombre."<<endl;
+    } else {
+        cout << "Estudiantes con el nombre "<<nombre<<":";
+        const vector<int>& ids = pos->second;
+        for(int id : ids){
+            cout << id<<",";
+        }
+        cout <<endl;
+    }
 }

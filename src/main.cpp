@@ -24,6 +24,8 @@ void mostrarMenu() {
     cout << "11. Consultar estudiantes matriculados en una asignatura" << endl;
     cout << "12. Consultar asignaturas de un estudiante" << endl;
     cout << "13. Ejecutar bateria de pruebas"<<endl;
+    cout << "14. Ranking de asignaturas mas populares" << endl;
+    cout << "15. Búsqueda de estudiante por nombre" << endl;
     cout << "0. Salir" << endl;
     cout << "Seleccione una opcion: ";
 }
@@ -73,8 +75,14 @@ void ejecutarPruebas(){
     sistema.asignaturasPorEstudiante(999);              //No existe...
     sistema.desmatricular(103,"Estructura de Datos");   //No matriculado
 
+    cout << "\n=== 5. PRUEBAS OPCIONALES ===" << endl;
+    sistema.rankingAsignaturas();
+    sistema.altaEstudiante(133, "Carlos Perez");
+    sistema.buscarPorNombre("Carlos Perez");
+
+
     // Desmatriculacion y borrados en cascada (integridad referencial)
-    cout << "\n=== 5. DESMATRICULACION Y BORRADOS EN CASCADA ===" << endl;
+    cout << "\n=== 6. DESMATRICULACION Y BORRADOS EN CASCADA ===" << endl;
     sistema.desmatricular(102, "Estructura de Datos");
 
     cout << "\n-> Dando de baja al estudiante 101 (debe desaparecer de ED y Calculo):" << endl;
@@ -85,6 +93,8 @@ void ejecutarPruebas(){
     cout << "\n-> Eliminando la asignatura 'Calculo' (debe limpiarse de las matriculas de 103):" << endl;
     sistema.eliminarAsignatura("Calculo");
     sistema.asignaturasPorEstudiante(103);
+
+
 
     cout << "\n=== ESTADO FINAL DEL SISTEMA ===" << endl;
     sistema.listarEstudiantes();
@@ -253,6 +263,17 @@ int main(int argc,char* argv[]) {
             case 13: {
                 cout << "Ejecutando bateria de pruebas"<<endl;
                 ejecutarPruebas();
+                break;
+            }
+            case 14: {
+                sistema.rankingAsignaturas();
+                break;
+            }
+            case 15: {
+                string nombre;
+                cout << "Nombre del estudiante a buscar: ";
+                getline(cin, nombre);
+                sistema.buscarPorNombre(nombre);
                 break;
             }
             case 0:

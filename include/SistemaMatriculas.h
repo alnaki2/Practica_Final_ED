@@ -10,6 +10,8 @@
 #include <string>
 #include <map>
 #include <set>
+#include <unordered_map>
+#include <vector>
 #include "Estudiante.h"
 #include "Asignatura.h"
 
@@ -22,10 +24,32 @@
  */
 class SistemaMatriculas {
 private:
+    /**
+     * @brief Indice hash: Almacena nombres, con los respectivos IDs de los estudiantes.
+     * Se usa en vez de un map, puesto que es mucho mas eficiente (de media O(1))
+     * vector<int>: puede haber varios estudiantes con el mismo nombre.
+     * Siempre va a estar sincronizado con estudiantes.
+     */
+    std::unordered_map<std::string,std::vector<int>> indiceNombres; ///< Mapa HASH para busqueda rapidas.
+    
+    
     std::map<int, Estudiante> estudiantes;               ///< Asocia ID unico a Objeto Estudiante
     std::set<Asignatura> asignaturas;                    ///< Catalogo único y ordenado de asignaturas
     std::map<Asignatura, std::set<int>> matriculas;      ///< Asocia cada Asignatura a un Conjunto ordenado de IDs matriculados
 
+    /**
+     * @brief Insertar un estudiante en nuestro mapa hash.
+     * @param id Identificador unico del estudiante.
+     * @param nombre Nombre completo del estudiante (no vacio).
+     */
+    void indexarEstudiante(int id, const std::string& nombre);
+    
+    /**
+     * @brief Eliminar un estudiante de nuestro mapa hash.
+     * @param id Identificador unico del estudiante.
+     * @param nombre Nombre completo del estudiante (no vacio).
+     */
+    void desindexarEstudiante(int id, const std::string& nombre);
 
 public:
     /**
@@ -108,13 +132,26 @@ public:
      * @return true si el fichero se abrió y leyó correctamente, false en caso de error.
      */
     bool cargarEstudiantes(const std::string& rutaFichero);
-
+    
     /**
      * @brief Carga asignaturas desde un fichero de texto.
      * @param rutaFichero Ruta al archivo de datos (ej. "data/subjects.txt").
      * @return true si el fichero se abrió y leyó correctamente, false en caso de error.
      */
     bool cargarAsignaturas(const std::string& rutaFichero);
+
+    /**
+     * @brief Muestra un ranking de las asignaturas ordenadas de mayor a menor
+     *        segun su numero de estudiantes matriculados.
+     */
+    void rankingAsignaturas() const;
+    
+    /**
+     * @brief Búsqueda eficiente de un estudiante en nuestro mapa hash.
+     * @param nombre Nombre completo del estudiante (no vacio).
+     */
+    void buscarPorNombre(const std::string& nombre) const;
+
 };
 
 #endif
