@@ -115,6 +115,13 @@ public:
      * @return true si el fichero se abrió y leyó correctamente, false en caso de error.
      */
     bool cargarAsignaturas(const std::string& rutaFichero);
+
+    /**
+     * @brief Muestra un ranking de las asignaturas ordenadas de mayor a menor
+     *        segun su numero de estudiantes matriculados.
+     */
+    void rankingAsignaturas() const;
+    
 };
 
 #endif

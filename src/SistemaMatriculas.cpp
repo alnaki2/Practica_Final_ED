@@ -6,6 +6,8 @@
 #include "SistemaMatriculas.h"
 #include <fstream>
 #include <sstream>
+#include <vector>
+#include <algorithm>
 
 using namespace std;
 
@@ -209,4 +211,42 @@ bool SistemaMatriculas::cargarAsignaturas(const string& rutaFichero){
         crearAsignatura(linea);
     }
     return true;
+}
+
+
+//Funcion auxiliar para ordenacion
+bool compararAsignaturas(const pair<int, string>& a, const pair<int, string>& b) {
+    if (a.first != b.first) {
+        return a.first > b.first; 
+    }
+    return a.second < b.second;   // si tienen los mismos alumnos lo pone alfabeticamente
+}
+
+void SistemaMatriculas::rankingAsignaturas() const {
+    if (asignaturas.empty()) {
+        cout << "No hay asignaturas registradas en el sistema." << endl;
+        return;
+    }
+
+    //numero de matriculados y nombre asignatura
+    vector<pair<int, string>> ranking;
+
+    for (const Asignatura& asig : asignaturas) {
+        int numAlumnos = 0;
+        auto it = matriculas.find(asig);
+        if (it != matriculas.end()) {
+            numAlumnos = it->second.size();
+        }
+        ranking.push_back(make_pair(numAlumnos, asig.getNombre()));
+    }
+
+    // Ordenamos de mayor a menor en funcion del numero de alumnos o alfabeticamente si el numero es igual
+    sort(ranking.begin(), ranking.end(), compararAsignaturas);
+
+    cout << "\n--- RANKING DE ASIGNATURAS MAS POPULARES ---" << endl;
+    int posicion = 1;
+    for (const auto& item : ranking) {
+        cout << posicion << ". " << item.second << " (" << item.first << " estudiantes)" << endl;
+        posicion++;
+    }
 }
