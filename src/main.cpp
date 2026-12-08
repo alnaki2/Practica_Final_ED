@@ -26,6 +26,7 @@ void mostrarMenu() {
     cout << "13. Ejecutar bateria de pruebas"<<endl;
     cout << "14. Ranking de asignaturas mas populares" << endl;
     cout << "15. Búsqueda de estudiante por nombre" << endl;
+    cout << "16. Mostrar estadisticas generales"<<endl;
     cout << "0. Salir" << endl;
     cout << "Seleccione una opcion: ";
 }
@@ -79,7 +80,7 @@ void ejecutarPruebas(){
     sistema.rankingAsignaturas();
     sistema.altaEstudiante(133, "Carlos Perez");
     sistema.buscarPorNombre("Carlos Perez");
-
+    sistema.mostrarEstadisticas();
 
     // Desmatriculacion y borrados en cascada (integridad referencial)
     cout << "\n=== 6. DESMATRICULACION Y BORRADOS EN CASCADA ===" << endl;
@@ -274,6 +275,10 @@ int main(int argc,char* argv[]) {
                 cout << "Nombre del estudiante a buscar: ";
                 getline(cin, nombre);
                 sistema.buscarPorNombre(nombre);
+                break;
+            }
+            case 16: {
+                sistema.mostrarEstadisticas();
                 break;
             }
             case 0:

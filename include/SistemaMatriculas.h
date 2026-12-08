@@ -12,6 +12,10 @@
 #include <set>
 #include <unordered_map>
 #include <vector>
+#include <iomanip>
+#include <vector>
+#include <algorithm>
+#include <utility>
 #include "Estudiante.h"
 #include "Asignatura.h"
 
@@ -151,7 +155,11 @@ public:
      * @param nombre Nombre completo del estudiante (no vacio).
      */
     void buscarPorNombre(const std::string& nombre) const;
-
+    
+    /**
+     * @brief Calcula y muestra las estadisticas generales del sistema
+     */
+    void mostrarEstadisticas() const;
 };
 
 #endif
