@@ -24,7 +24,7 @@ void mostrarMenu() {
     cout << "11. Consultar estudiantes matriculados en una asignatura" << endl;
     cout << "12. Consultar asignaturas de un estudiante" << endl;
     cout << "13. Ejecutar bateria de pruebas"<<endl;
-    cout << "14. MOstrar estadisticas generales" << endl
+    cout << "14. MOstrar estadisticas generales" << endl;
     cout << "0. Salir" << endl;
     cout << "Seleccione una opcion: ";
 }
