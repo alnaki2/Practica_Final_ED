@@ -108,6 +108,7 @@ int main(int argc, char* argv[]) {
         if (!(cin >> opcion)) {
             cout << "Por favor, introduce un numero valido." << endl;
             limpiarBuffer();
+            opcion = -1;
             continue;//salta el resto de contenido del bucle para que se introduzca un numero
         }
         limpiarBuffer();
