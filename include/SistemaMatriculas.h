@@ -66,15 +66,17 @@ public:
      * @brief Matricula a un estudiante existente en una asignatura existente, evitando duplicados.
      * @param id Identificador del estudiante.
      * @param nombreAsignatura Nombre de la asignatura.
+     * @return true si se pudo matricular al estudiante, false en cualquier otro caso
      */
-    void matricular(int id, const std::string& nombreAsignatura);
+    bool matricular(int id, const std::string& nombreAsignatura);
 
     /**
      * @brief Desmatricula a un estudiante de una asignatura concreta.
      * @param id Identificador del estudiante.
      * @param nombreAsignatura Nombre de la asignatura.
+     * @return true si se pudo desmatricular al estudiante, false en cualquier otro caso.
      */
-    void desmatricular(int id, const std::string& nombreAsignatura);
+    bool desmatricular(int id, const std::string& nombreAsignatura);
 
 
     /**

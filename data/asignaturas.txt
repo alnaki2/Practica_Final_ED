@@ -1,0 +1,7 @@
+Estructura de Datos
+Calculo
+Sistemas Operativos
+Algebra Lineal
+Fundamentos de Programacion
+Redes de Computadores
+Bases de Datos

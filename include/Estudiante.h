@@ -38,9 +38,17 @@ public:
      */
     void mostrar() const;
 
-    bool Estudiante::operator<(const Estudiante& otro) const;
-    
-    
+
+    /**
+     * @brief Sobrecarga del operador < para contenedores ordenados.
+     * Ordena los estudiantes de forma ascendente según su id.
+     * @param otro Objeto Estudiante con el que se compara.
+     * @return true si el id del estudiante actual es menor que el de 'otro', false en caso contrario.
+     */
+    bool operator<(const Estudiante& otro) const;
+
+
+
 };
 ostream & operator<<(ostream & os , const Estudiante & e);
 

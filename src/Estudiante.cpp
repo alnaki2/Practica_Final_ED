@@ -23,4 +23,5 @@ bool Estudiante::operator<(const Estudiante& otro) const {
 
 ostream & operator<<(ostream & os, const Estudiante & e) {
     os << "[" << e.getId() << "] " << e.getNombre();
+    return os;
 }
