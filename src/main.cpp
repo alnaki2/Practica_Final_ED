@@ -4,6 +4,29 @@
 
 using namespace std;
 
+void limpiarBuffer() {
+    cin.clear();
+    cin.ignore(1000, '\n');
+}
+
+void mostrarMenu() {
+    cout << "\n================ MENU SISTEMA MATRICULAS ================" << endl;
+    cout << "1. Cargar estudiantes desde fichero" << endl;
+    cout << "2. Cargar asignaturas desde fichero" << endl;
+    cout << "3. Alta de estudiante" << endl;
+    cout << "4. Baja de estudiante (en cascada)" << endl;
+    cout << "5. Crear asignatura" << endl;
+    cout << "6. Eliminar asignatura (en cascada)" << endl;
+    cout << "7. Matricular estudiante en asignatura" << endl;
+    cout << "8. Desmatricular estudiante de asignatura" << endl;
+    cout << "9. Listar todos los estudiantes" << endl;
+    cout << "10. Listar todas las asignaturas" << endl;
+    cout << "11. Consultar estudiantes matriculados en una asignatura" << endl;
+    cout << "12. Consultar asignaturas de un estudiante" << endl;
+    cout << "0. Salir" << endl;
+    cout << "Seleccione una opcion: ";
+}
+
 int main(int argc, char* argv[]) {
     SistemaMatriculas sistema;
 
@@ -78,6 +101,138 @@ int main(int argc, char* argv[]) {
     sistema.listarEstudiantes();
     sistema.listarAsignaturas();
 
+    // 6. Menu interactivo para continuar probando manualmente
+    int opcion = -1;
+    while (opcion != 0) {
+        mostrarMenu();
+        if (!(cin >> opcion)) {
+            cout << "Por favor, introduce un numero valido." << endl;
+            limpiarBuffer();
+            continue;//salta el resto de contenido del bucle para que se introduzca un numero
+        }
+        limpiarBuffer();
+
+        switch (opcion) {
+            case 1: {
+                string ruta;
+                cout << "Ruta del fichero de estudiantes (ej. data/estudiantes.txt): ";
+                getline(cin, ruta);
+                sistema.cargarEstudiantes(ruta);
+                break;
+            }
+            case 2: {
+                string ruta;
+                cout << "Ruta del fichero de asignaturas (ej. data/asignaturas.txt): ";
+                getline(cin, ruta);
+                sistema.cargarAsignaturas(ruta);
+                break;
+            }
+            case 3: {
+                int id;
+                string nombre;
+                cout << "ID del estudiante: ";
+                if (!(cin >> id)) {
+                    cout << "Error: El ID debe ser un numero entero." << endl;
+                    limpiarBuffer();
+                    break;
+                }
+                limpiarBuffer();
+                cout << "Nombre completo: ";
+                getline(cin, nombre);
+                sistema.altaEstudiante(id, nombre);
+                break;
+            }
+            case 4: {
+                int id;
+                cout << "ID del estudiante a dar de baja: ";
+                if (!(cin >> id)) {
+                    cout << "Error: El ID debe ser un numero entero." << endl;
+                    limpiarBuffer();
+                    break;
+                }
+                limpiarBuffer();
+                sistema.bajaEstudiante(id);
+                break;
+            }
+            case 5: {
+                string nombre;
+                cout << "Nombre de la asignatura: ";
+                getline(cin, nombre);
+                sistema.crearAsignatura(nombre);
+                break;
+            }
+            case 6: {
+                string nombre;
+                cout << "Nombre de la asignatura a eliminar: ";
+                getline(cin, nombre);
+                sistema.eliminarAsignatura(nombre);
+                break;
+            }
+            case 7: {
+                int id;
+                string asignatura;
+                cout << "ID del estudiante: ";
+                if (!(cin >> id)) {
+                    cout << "Error: El ID debe ser un numero entero." << endl;
+                    limpiarBuffer();
+                    break;
+                }
+                limpiarBuffer();
+                cout << "Nombre de la asignatura: ";
+                getline(cin, asignatura);
+                if (sistema.matricular(id, asignatura)) {
+                    cout << "Matricula realizada correctamente." << endl;
+                }
+                break;
+            }
+            case 8: {
+                int id;
+                string asignatura;
+                cout << "ID del estudiante: ";
+                if (!(cin >> id)) {
+                    cout << "Error: El ID debe ser un numero entero." << endl;
+                    limpiarBuffer();
+                    break;
+                }
+                limpiarBuffer();
+                cout << "Nombre de la asignatura: ";
+                getline(cin, asignatura);
+                sistema.desmatricular(id, asignatura);
+                break;
+            }
+            case 9:
+                sistema.listarEstudiantes();
+                break;
+            case 10:
+                sistema.listarAsignaturas();
+                break;
+            case 11: {
+                string asignatura;
+                cout << "Nombre de la asignatura: ";
+                getline(cin, asignatura);
+                sistema.estudiantesPorAsignatura(asignatura);
+                break;
+            }
+            case 12: {
+                int id;
+                cout << "ID del estudiante: ";
+                if (!(cin >> id)) {
+                    cout << "Error: El ID debe ser un numero entero." << endl;
+                    limpiarBuffer();
+                    break;
+                }
+                limpiarBuffer();
+                sistema.asignaturasPorEstudiante(id);
+                break;
+            }
+            case 0:
+                cout << "Saliendo del sistema..." << endl;
+                break;
+            default:
+                cout << "Opcion no valida." << endl;
+                break;
+        }
+    }
     return 0;
 }
-//fa
+//asfdasdfasdf
