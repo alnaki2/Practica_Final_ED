@@ -1,0 +1,27 @@
+# Configuración de Doxygen para la Práctica Final de Estructuras de Datos.
+# Solo se indican las opciones que cambian; el resto toma su valor por defecto.
+# Uso: make doc  (o: doxygen Doxyfile). Resultado: doc/html/index.html
+
+PROJECT_NAME           = "Sistema de Matriculas"
+PROJECT_BRIEF          = "Practica final de Estructuras de Datos"
+OUTPUT_DIRECTORY       = doc
+OUTPUT_LANGUAGE        = Spanish
+
+# Ficheros que se documentan
+INPUT                  = include src README.md
+FILE_PATTERNS          = *.h *.cpp *.md
+RECURSIVE              = NO
+USE_MDFILE_AS_MAINPAGE = README.md
+
+# Que aparezca todo, incluidos atributos y metodos privados (p. ej. indiceNombres)
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+
+# Solo salida HTML
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+
+# Mensajes: solo avisos
+QUIET                  = YES
+WARNINGS               = YES
