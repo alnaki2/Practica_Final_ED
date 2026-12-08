@@ -14,7 +14,7 @@ string Estudiante::getNombre() const {
 }
 
 void Estudiante::mostrar() const {
-    cout << "[ " << id << " ]" << nombre << endl;
+    cout << *this << endl;  //usamos *this para representar el Estudiante y hacer uso del operator<<
 }
 
 bool Estudiante::operator<(const Estudiante& otro) const {
